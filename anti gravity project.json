@@ -1,0 +1,23 @@
+{
+    "name": "campus-bites",
+    "version": "1.0.0",
+    "description": "Campus Bites - Professional College Canteen Food Ordering Web Application",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js",
+        "test": "node tests/e2e-test.js"
+    },
+    "keywords": [
+        "campus-bites",
+        "canteen",
+        "food-ordering",
+        "college"
+    ],
+    "author": "Campus Bites Team",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.21.2",
+        "sql.js": "^1.12.0"
+    }
+}

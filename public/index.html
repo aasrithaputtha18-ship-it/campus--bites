@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Bites — Your Campus, Your Cravings!</title>
+  <meta name="description" content="Campus Bites: Professional College Canteen Food Ordering Web Application." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="state-auth">
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Global Loading Overlay (initial auth check) -->
+  <div id="boot-loader" class="boot-loader">
+    <div class="boot-spinner"></div>
+    <p>Loading Campus Bites...</p>
+  </div>
+
+  <!-- ==================== AUTHENTICATION SHELL ==================== -->
+  <main id="auth-shell" class="auth-shell hidden">
+    <div class="auth-backdrop-diagonal" aria-hidden="true"></div>
+
+    <div class="auth-layout">
+      <!-- Brand Intro Column (Desktop) -->
+      <section class="auth-brand-panel">
+        <div class="brand-badge-pill">
+          <span class="pulse-dot"></span>
+          College Canteen Express Ordering
+        </div>
+        <div class="brand-lockup">
+          <div class="brand-logo-svg" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" fill="#F94B4E" />
+              <path d="M16 38C16 29.1634 23.1634 22 32 22C40.8366 22 48 29.1634 48 38H16Z" fill="#FFFDF9" />
+              <circle cx="32" cy="18" r="3.5" fill="#F7C55D" />
+              <rect x="14" y="40" width="36" height="4.5" rx="2.25" fill="#F7C55D" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">CAMPUS BITES </h1>
+            <p class="brand-tagline">Your Campus, Your Cravings!</p>
+          </div>
+        </div>
+        <p class="auth-brand-desc">
+          Skip the canteen counter rush. Browse fresh campus meals, hot noodles, biriyani, and chilled beverages,
+          customize your cart, and place your order in seconds.
+        </p>
+        <div class="auth-highlights">
+          <button
+            type="button"
+            id="btn-fast-pickup"
+            class="highlight-chip highlight-chip-btn"
+            onclick="window.location.href='https://www.google.com'"
+          >
+            <span class="highlight-icon">⚡</span>
+            <div>
+              <strong>Fast Pickup</strong>
+              <span>Order between lectures</span>
+            </div>
+          </button>
+          <div class="highlight-chip">
+            <span class="highlight-icon">🍛</span>
+            <div>
+              <strong>15 Campus Favorites</strong>
+              <span>Fixed canteen prices</span>
+            </div>
+          </div>
+          <div class="highlight-chip">
+            <span class="highlight-icon">📱</span>
+            <div>
+              <strong>Demo UPI Flow</strong>
+              <span>Instant order token</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coral-Red Rounded Card (Visual Reference Match) -->
+      <section class="auth-card-wrapper">
+        <div class="auth-card">
+          <!-- Yellow Wave Top + Circular Food Dish -->
+          <div class="auth-card-wave-header">
+            <svg class="wave-svg" viewBox="0 0 400 135" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L400,0 L400,98 C335,142 260,54 185,96 C115,134 55,118 0,88 Z" fill="#F7C55D"></path>
+            </svg>
+            <div class="auth-mobile-brand">
+              <span>CAMPUS BITES</span>
+              <small>Your Campus, Your Cravings!</small>
+            </div>
+            <div class="hero-plate-ring">
+              <img src="/images/backgrounds/login-hero-dish.jpg" alt="Campus Bites Fresh Meal Plate"
+                class="hero-plate-img" onerror="this.src='/images/food/fallback-dish.svg'" />
+            </div>
+          </div>
+
+          <div class="auth-card-body">
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form" novalidate>
+              <h2 class="auth-heading">LOGIN</h2>
+              <p class="auth-subheading">Sign in with your student credentials</p>
+
+              <div class="coral-field">
+                <label class="sr-only" for="login-name">Student Name</label>
+                <input id="login-name" name="studentName" type="text" placeholder="STUDENT NAME" autocomplete="name"
+                  required />
+                <span class="field-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="coral-field">
+                <label class="sr-only" for="login-roll">College ID / Roll Number</label>
+                <input id="login-roll" name="rollNumber" type="text" placeholder="COLLEGE ID / ROLL NUMBER"
+                  autocomplete="username" required />
+                <span class="field-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <line x1="7" y1="9" x2="17" y2="9" />
+                    <line x1="7" y1="13" x2="13" y2="13" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="coral-field">
+                <label class="sr-only" for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" placeholder="PASSWORD"
+                  autocomplete="current-password" required />
+                <button type="button" class="field-icon-badge toggle-pass-btn" data-target="login-password"
+                  aria-label="Toggle password visibility">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </button>
+              </div>
+
+              <div id="login-error" class="form-alert hidden" role="alert"></div>
+
+              <div class="auth-actions-row">
+                <button type="button" id="btn-show-forgot" class="text-link-btn">Forgot password?</button>
+                <button type="submit" id="btn-login-submit" class="btn-coral-submit">
+                  <span class="btn-label">Login</span>
+                  <span class="arrow-circle" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <div class="auth-footer-switch">
+                <span>New student?</span>
+                <button type="button" id="btn-show-signup" class="link-gold-btn">Create New Account</button>
+              </div>
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form id="signup-form" class="auth-form hidden" novalidate>
+              <h2 class="auth-heading">CREATE ACCOUNT</h2>
+              <p class="auth-subheading">Register your student profile to order</p>
+
+              <div class="signup-grid">
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-name">Student Name</label>
+                  <input id="signup-name" name="studentName" type="text" placeholder="STUDENT NAME" required />
+                  <span class="field-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-roll">Roll Number</label>
+                  <input id="signup-roll" name="rollNumber" type="text" placeholder="ROLL NUMBER (E.G. 23CS101)"
+                    required />
+                  <span class="field-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <line x1="7" y1="9" x2="17" y2="9" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-dept">Department</label>
+                  <select id="signup-dept" name="department" required>
+                    <option value="">SELECT DEPARTMENT</option>
+                    <option value="CSE">CSE — Computer Science</option>
+                    <option value="ECE">ECE — Electronics & Comm.</option>
+                    <option value="EEE">EEE — Electrical & Electronics</option>
+                    <option value="IT">IT — Information Technology</option>
+                    <option value="AI & DS">AI & DS — Artificial Intelligence</option>
+                    <option value="MECH">MECH — Mechanical Engg.</option>
+                    <option value="CIVIL">CIVIL — Civil Engineering</option>
+                    <option value="MBA">MBA — Management</option>
+                    <option value="Other">Other Department</option>
+                  </select>
+                </div>
+
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-year">Year of Study</label>
+                  <select id="signup-year" name="yearOfStudy" required>
+                    <option value="">YEAR OF STUDY</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="PG">Post Graduate (PG)</option>
+                  </select>
+                </div>
+
+                <div class="coral-field full-span">
+                  <label class="sr-only" for="signup-mobile">Mobile Number</label>
+                  <input id="signup-mobile" name="mobileNumber" type="tel" maxlength="10"
+                    placeholder="MOBILE NUMBER (10 DIGITS)" required />
+                  <span class="field-icon-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="5" y="2" width="14" height="20" rx="2" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-password">Create Password</label>
+                  <input id="signup-password" name="password" type="password" placeholder="CREATE PASSWORD" required />
+                  <button type="button" class="field-icon-badge toggle-pass-btn" data-target="signup-password"
+                    aria-label="Toggle password visibility">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="coral-field">
+                  <label class="sr-only" for="signup-confirm">Confirm Password</label>
+                  <input id="signup-confirm" name="confirmPassword" type="password" placeholder="CONFIRM PASSWORD"
+                    required />
+                  <button type="button" class="field-icon-badge toggle-pass-btn" data-target="signup-confirm"
+                    aria-label="Toggle password visibility">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="signup-error" class="form-alert hidden" role="alert"></div>
+
+              <button type="submit" id="btn-signup-submit" class="btn-coral-submit full-width">
+                <span class="btn-label">Create Student Account</span>
+                <span class="arrow-circle" aria-hidden="true">→</span>
+              </button>
+
+              <div class="auth-footer-switch">
+                <span>Already have an account?</span>
+                <button type="button" id="btn-back-login-from-signup" class="link-gold-btn">Back to Login</button>
+              </div>
+            </form>
+
+            <!-- FORGOT PASSWORD FORM -->
+            <form id="forgot-form" class="auth-form hidden" novalidate>
+              <h2 class="auth-heading">RESET PASSWORD</h2>
+              <p class="auth-subheading">Verify your Roll Number and registered Mobile Number</p>
+
+              <div class="coral-field">
+                <label class="sr-only" for="forgot-roll">Roll Number</label>
+                <input id="forgot-roll" name="rollNumber" type="text" placeholder="ROLL NUMBER" required />
+                <span class="field-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <line x1="7" y1="9" x2="17" y2="9" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="coral-field">
+                <label class="sr-only" for="forgot-mobile">Registered Mobile Number</label>
+                <input id="forgot-mobile" name="mobileNumber" type="tel" maxlength="10"
+                  placeholder="REGISTERED MOBILE NUMBER" required />
+                <span class="field-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" />
+                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="coral-field">
+                <label class="sr-only" for="forgot-new-password">New Password</label>
+                <input id="forgot-new-password" name="newPassword" type="password"
+                  placeholder="NEW PASSWORD (MIN 6 CHARS)" required />
+                <button type="button" class="field-icon-badge toggle-pass-btn" data-target="forgot-new-password"
+                  aria-label="Toggle password visibility">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="coral-field">
+                <label class="sr-only" for="forgot-confirm-password">Confirm New Password</label>
+                <input id="forgot-confirm-password" name="confirmPassword" type="password"
+                  placeholder="CONFIRM NEW PASSWORD" required />
+              </div>
+
+              <div id="forgot-error" class="form-alert hidden" role="alert"></div>
+
+              <button type="submit" id="btn-forgot-submit" class="btn-coral-submit full-width">
+                <span class="btn-label">Update Password</span>
+                <span class="arrow-circle" aria-hidden="true">→</span>
+              </button>
+
+              <div class="auth-footer-switch">
+                <span>Remembered your password?</span>
+                <button type="button" id="btn-back-login-from-forgot" class="link-gold-btn">Back to Login</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sticky Header & Student Dashboard Navigation -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#menu" id="brand-home-link" class="header-brand">
+          <div class="header-logo-svg" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" fill="#F94B4E" />
+              <path d="M16 38C16 29.1634 23.1634 22 32 22C40.8366 22 48 29.1634 48 38H16Z" fill="#FFFDF9" />
+              <circle cx="32" cy="18" r="3.5" fill="#F7C55D" />
+              <rect x="14" y="40" width="36" height="4.5" rx="2.25" fill="#F7C55D" />
+            </svg>
+          </div>
+          <div class="header-brand-text">
+            <span class="header-title">CAMPUS BITES</span>
+            <span class="header-tagline">Your Campus, Your Cravings!</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Student dashboard navigation">
+          <button type="button" class="nav-btn active" data-view="menu" id="nav-menu">
+            <span class="nav-icon">🍽️</span>
+            <span>Menu</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="cart" id="nav-cart">
+            <span class="nav-icon">🛒</span>
+            <span>My Cart</span>
+            <span class="cart-badge hidden" id="header-cart-badge">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="orders" id="nav-orders">
+            <span class="nav-icon">🧾</span>
+            <span>My Orders</span>
+          </button>
+        </nav>
+
+        <div class="header-student-area">
+          <div class="student-welcome-pill" id="student-welcome-pill">
+            <span class="student-avatar" id="student-avatar">S</span>
+            <div class="student-meta">
+              <span class="welcome-label" id="welcome-student-name">Welcome!</span>
+              <span class="roll-label" id="welcome-student-roll">Roll No</span>
+            </div>
+          </div>
+          <button type="button" id="btn-logout" class="btn-logout" title="Log out">
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="app-main">
+      <!-- ===== VIEW 1: FOOD MENU PAGE ===== -->
+      <section id="view-menu" class="view-section">
+        <div class="menu-hero-banner">
+          <div class="menu-hero-content">
+            <span class="menu-eyebrow">Freshly Prepared Canteen Kitchen</span>
+            <h1 id="dashboard-welcome-title">Hey Student, Hungry Between Classes?</h1>
+            <p>Order your favorite noodles, biriyani, meals, and chilled beverages at official campus canteen prices.
+            </p>
+          </div>
+          <div class="menu-stats-pills">
+            <div class="stat-pill">
+              <strong id="menu-item-count">15</strong>
+              <span>Fresh Dishes</span>
+            </div>
+            <div class="stat-pill">
+              <strong>₹10+</strong>
+              <span>Student Friendly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Category Controls -->
+        <div class="menu-controls-bar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="menu-search-input"
+              placeholder="Search dishes by name (e.g., Biriyani, Noodles, Lassi)..."
+              aria-label="Search food items by name" />
+            <button type="button" id="btn-clear-search" class="clear-search-btn hidden"
+              aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="category-tabs" role="tablist" aria-label="Food categories">
+            <button type="button" class="cat-tab active" data-category="All Items">All Items</button>
+            <button type="button" class="cat-tab" data-category="Vegetarian">
+              <span class="veg-dot-mini"></span> Vegetarian
+            </button>
+            <button type="button" class="cat-tab" data-category="Non-Vegetarian">
+              <span class="nonveg-dot-mini"></span> Non-Vegetarian
+            </button>
+            <button type="button" class="cat-tab" data-category="Beverages">
+              <span>🥤</span> Beverages
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="menu-grid"></div>
+
+        <!-- Empty Search State -->
+        <div id="menu-empty-state" class="empty-card hidden">
+          <div class="empty-emoji">🔍</div>
+          <h3>No dishes match your filter</h3>
+          <p>Try searching for another dish name or switch back to "All Items".</p>
+          <button type="button" id="btn-reset-filters" class="btn-primary">Show All 15 Dishes</button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 2: SHOPPING CART PAGE ===== -->
+      <section id="view-cart" class="view-section hidden">
+        <div class="section-header-bar">
+          <div>
+            <h2>My Shopping Cart</h2>
+            <p>Review quantities and totals before proceeding to checkout</p>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" id="btn-continue-shopping" class="btn-secondary">← Back to Menu</button>
+            <button type="button" id="btn-clear-cart" class="btn-ghost-danger hidden">Clear Cart</button>
+          </div>
+        </div>
+
+        <div id="cart-filled-layout" class="cart-layout hidden">
+          <div id="cart-items-list" class="cart-items-list"></div>
+
+          <aside class="cart-summary-card">
+            <h3>Bill Summary</h3>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Selected Items</span>
+                <strong id="cart-summary-count">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-summary-subtotal">₹0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Canteen Packaging</span>
+                <span class="free-badge">FREE</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row grand-row">
+                <span>Grand Total</span>
+                <strong id="cart-summary-total">₹0</strong>
+              </div>
+            </div>
+            <button type="button" id="btn-proceed-checkout" class="btn-primary btn-block">
+              Proceed to Checkout →
+            </button>
+            <p class="summary-hint">Prices verified directly from Campus Bites official menu.</p>
+          </aside>
+        </div>
+
+        <div id="cart-empty-state" class="empty-card hidden">
+          <div class="empty-emoji">🛒</div>
+          <h3>Your cart is empty!</h3>
+          <p>Looks like you haven't added any delicious campus dishes yet.</p>
+          <button type="button" id="btn-empty-cart-menu" class="btn-primary">Explore Food Menu</button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 3: CHECKOUT PAGE ===== -->
+      <section id="view-checkout" class="view-section hidden">
+        <div class="section-header-bar">
+          <div>
+            <h2>Checkout</h2>
+            <p>Confirm your student details and order summary</p>
+          </div>
+          <button type="button" id="btn-back-to-cart" class="btn-secondary">← Edit Cart</button>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-left">
+            <div class="panel-card">
+              <h3>Student Details</h3>
+              <div class="student-info-grid">
+                <div class="info-tile">
+                  <span>Student Name</span>
+                  <strong id="checkout-student-name">-</strong>
+                </div>
+                <div class="info-tile">
+                  <span>Roll Number</span>
+                  <strong id="checkout-roll-number">-</strong>
+                </div>
+                <div class="info-tile">
+                  <span>Department</span>
+                  <strong id="checkout-department">-</strong>
+                </div>
+                <div class="info-tile">
+                  <span>Year of Study</span>
+                  <strong id="checkout-year">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3>Ordered Food Items</h3>
+              <div class="checkout-table-wrap">
+                <table class="checkout-table">
+                  <thead>
+                    <tr>
+                      <th>Dish</th>
+                      <th>Price</th>
+                      <th>Qty</th>
+                      <th class="text-right">Item Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="checkout-items-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <label for="checkout-notes" class="notes-label">Kitchen Instructions (Optional)</label>
+              <textarea id="checkout-notes" rows="2" maxlength="160"
+                placeholder="E.g., Less spicy, parcel packing, extra raita..."></textarea>
+            </div>
+          </div>
+
+          <aside class="checkout-right">
+            <div class="panel-card sticky-panel">
+              <h3>Order Total</h3>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Total Items</span>
+                  <strong id="checkout-item-count">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Items Subtotal</span>
+                  <strong id="checkout-subtotal">₹0</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row grand-row">
+                  <span>Grand Total</span>
+                  <strong id="checkout-grand-total">₹0</strong>
+                </div>
+              </div>
+
+              <div class="demo-notice-box">
+                <strong>Demo UPI Payment Ready</strong>
+                <p>Clicking Place Order opens the simulated UPI payment interface (Demo Project Only).</p>
+              </div>
+
+              <button type="button" id="btn-place-order" class="btn-primary btn-block">
+                Place Order — <span id="btn-place-order-amount">₹0</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 4: ORDER CONFIRMATION PAGE ===== -->
+      <section id="view-confirmation" class="view-section hidden">
+        <div class="confirmation-card">
+          <div class="success-check-wrap" aria-hidden="true">
+            <svg class="success-checkmark" viewBox="0 0 52 52">
+              <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+              <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+            </svg>
+          </div>
+
+          <span class="demo-status-pill">Demo Payment Successful</span>
+          <h2 class="confirmation-title">ORDER SUCCESSFULLY PLACED!</h2>
+          <p class="confirmation-subtitle">
+            Show your Order ID at the Campus Bites pickup counter to collect your meal.
+          </p>
+
+          <div class="order-id-banner">
+            <span>UNIQUE ORDER ID</span>
+            <strong id="confirm-order-id">CB-00000000-0000</strong>
+          </div>
+
+          <div class="confirm-meta-grid">
+            <div class="info-tile">
+              <span>Student Name</span>
+              <strong id="confirm-student-name">-</strong>
+            </div>
+            <div class="info-tile">
+              <span>Roll Number</span>
+              <strong id="confirm-roll-number">-</strong>
+            </div>
+            <div class="info-tile">
+              <span>Payment Method</span>
+              <strong id="confirm-payment-method">-</strong>
+            </div>
+            <div class="info-tile">
+              <span>Payment Status</span>
+              <strong class="status-green" id="confirm-payment-status">Demo Payment Successful</strong>
+            </div>
+          </div>
+
+          <div class="confirm-items-box">
+            <h4>Ordered Items</h4>
+            <div id="confirm-items-list" class="confirm-items-list"></div>
+            <div class="confirm-grand-total">
+              <span>Total Amount Paid (Demo)</span>
+              <strong id="confirm-total-amount">₹0</strong>
+            </div>
+          </div>
+
+          <div class="confirmation-actions">
+            <button type="button" id="btn-confirm-back-menu" class="btn-primary">Back to Menu</button>
+            <button type="button" id="btn-confirm-view-orders" class="btn-secondary">View My Orders</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 5: MY ORDERS HISTORY PAGE ===== -->
+      <section id="view-orders" class="view-section hidden">
+        <div class="section-header-bar">
+          <div>
+            <h2>My Orders</h2>
+            <p>Your complete Campus Bites order history</p>
+          </div>
+          <button type="button" id="btn-orders-back-menu" class="btn-secondary">← Back to Menu</button>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+
+        <div id="orders-empty-state" class="empty-card hidden">
+          <div class="empty-emoji">🧾</div>
+          <h3>No orders placed yet</h3>
+          <p>Once you place an order, its receipt and unique Order ID will appear right here.</p>
+          <button type="button" id="btn-orders-start" class="btn-primary">Order Your First Meal</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Quick Cart Bar (visible on Menu when cart has items) -->
+    <div id="floating-cart-bar" class="floating-cart-bar hidden">
+      <div class="floating-cart-info">
+        <span class="floating-count" id="floating-cart-count">0 items</span>
+        <span class="floating-sep">•</span>
+        <strong id="floating-cart-total">₹0</strong>
+      </div>
+      <button type="button" id="btn-floating-view-cart" class="btn-floating-cart">
+        View Cart &amp; Checkout →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== DEMO UPI PAYMENT MODAL ==================== -->
+  <div id="upi-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="upi-modal-title">
+    <div class="upi-modal-card">
+      <div class="upi-modal-header">
+        <div>
+          <span class="demo-ribbon">DEMO PAYMENT ONLY • NO REAL MONEY TRANSFERRED</span>
+          <h3 id="upi-modal-title">Simulated UPI Payment</h3>
+        </div>
+        <button type="button" id="btn-close-upi" class="modal-close-btn" aria-label="Close payment modal">✕</button>
+      </div>
+
+      <!-- Step 1: Choose UPI Option & Pay -->
+      <div id="upi-step-select" class="upi-step">
+        <div class="upi-merchant-summary">
+          <div>
+            <small>Paying To (Demo Merchant)</small>
+            <strong>Campus Bites College Canteen</strong>
+          </div>
+          <div class="upi-amount-box">
+            <small>Payable Amount</small>
+            <strong id="upi-payable-amount">₹0</strong>
+          </div>
+        </div>
+
+        <p class="upi-label">Select a Demo UPI App:</p>
+        <div class="upi-options-grid" role="radiogroup" aria-label="Demo UPI Payment Options">
+          <button type="button" class="upi-option-card selected" data-method="Google Pay">
+            <span class="upi-app-badge gpay">G</span>
+            <span>Google Pay</span>
+          </button>
+          <button type="button" class="upi-option-card" data-method="PhonePe">
+            <span class="upi-app-badge phonepe">पे</span>
+            <span>PhonePe</span>
+          </button>
+          <button type="button" class="upi-option-card" data-method="Paytm">
+            <span class="upi-app-badge paytm">P</span>
+            <span>Paytm</span>
+          </button>
+          <button type="button" class="upi-option-card" data-method="Other UPI">
+            <span class="upi-app-badge other">UPI</span>
+            <span>Other UPI</span>
+          </button>
+        </div>
+
+        <div class="upi-sim-screen">
+          <div class="upi-sim-row">
+            <span>Selected App</span>
+            <strong id="upi-selected-app-label">Google Pay</strong>
+          </div>
+          <div class="upi-sim-input-group">
+            <label for="upi-demo-id">Simulated UPI ID</label>
+            <input type="text" id="upi-demo-id" value="student@campusdemo" placeholder="yourname@okupi" />
+          </div>
+          <p class="upi-disclaimer">
+            This is a college project simulation. No actual bank account or UPI transaction is initiated.
+          </p>
+        </div>
+
+        <div class="upi-modal-actions">
+          <button type="button" id="btn-cancel-upi" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-pay-now" class="btn-pay-now">
+            Pay Now (<span id="btn-pay-now-amount">₹0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Simulated Processing Animation -->
+      <div id="upi-step-processing" class="upi-step upi-center-state hidden">
+        <div class="upi-pulse-ring">
+          <div class="upi-spinner"></div>
+        </div>
+        <h4>Processing Demo Payment...</h4>
+        <p id="upi-processing-text">Simulating secure UPI verification with Google Pay...</p>
+        <span class="demo-note-mini">Demo Simulation — Do not close this window</span>
+      </div>
+
+      <!-- Step 3: Payment Successful State -->
+      <div id="upi-step-success" class="upi-step upi-center-state hidden">
+        <div class="upi-success-badge">✓</div>
+        <h4>Payment Successful!</h4>
+        <p>Demo UPI payment verified. Generating your Campus Bites Order ID...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      var loader = document.getElementById('boot-loader');
+      if (loader) {
+        loader.innerHTML = '<div style="max-width:460px;padding:24px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,0.15);">' +
+          '<h2 style="margin:0 0 10px;color:#e1353a;">Open Campus Bites via Local Server</h2>' +
+          '<p style="margin:0 0 12px;color:#333;line-height:1.5;">You opened <code>index.html</code> as a file. Run <code>npm start</code> in the project folder and open <a href="http://localhost:3000" style="color:#e1353a;font-weight:700;">http://localhost:3000</a>.</p>' +
+          '</div>';
+      }
+    }
+  </script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>
